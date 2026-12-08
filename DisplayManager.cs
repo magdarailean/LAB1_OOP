@@ -5,7 +5,7 @@ class DisplayManager
 {
     public string name { get; private set; }
     private List<Display> assignedDisplays = new List<Display>();
-    
+
     private Logger logger;
 
     public DisplayManager(string name, Logger logger)
@@ -15,19 +15,19 @@ class DisplayManager
 
         logger.Log(LogLevel.TRACE, $"Manager {name} created");
     }
-    
+
     public int DisplayCount
     {
         get { return assignedDisplays.Count; }
     }
-    
+
 
     public void AssignDisplay(Display display)
     {
         assignedDisplays.Add(display);
         logger.Log(LogLevel.TRACE, $"{display.Model} assigned to {name}");
     }
-    
+
     public bool HasDisplay(Display display)
     {
         return assignedDisplays.Contains(display);
@@ -47,7 +47,9 @@ class DisplayManager
 
     public Display? BuyDisplay(Display display)
     {
-        if (!assignedDisplays.Remove(display))
+        bool removed = assignedDisplays.Remove(display);
+
+        if (removed == false)
         {
             logger.Log(LogLevel.ERROR, $"{name} does not have {display.Model}");
             return null;
@@ -60,4 +62,5 @@ class DisplayManager
 
         return display;
     }
+
 }

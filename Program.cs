@@ -8,17 +8,6 @@ class Program
     {
         Logger.SetLevel(LogLevel.TRACE);
 
-        /* A2
-        Formatter.Format = "[%t] [%l] %n: %m";
-        ParenthesesValidator validator = new ParenthesesValidator();
-        Console.Write("The Parentheses: ");
-        var input = Console.ReadLine();
-
-        if (input != null)
-            Console.WriteLine(validator.IsValid(input));
-        */
-
-        // T1.3
         Formatter.Format = "[%l] %n: %m";
 
         Formatter shopFormatter = new Formatter();
@@ -30,20 +19,20 @@ class Program
         CommandReader reader = new CommandReader(shopLogger);
         string[] files = { "shop-monday.txt", "shop-tuesday.txt", "shop-extra.txt" };
 
-        foreach (string file in files)
+        for (int i = 0; i < files.Length; i++)
         {
-            Console.WriteLine($"\n{file}");
+            Console.WriteLine($"\n{files[i]}");
 
-            string path = Path.Combine(AppContext.BaseDirectory, file);
+            string path = Path.Combine(AppContext.BaseDirectory, files[i]);
             string[] lines = reader.Read(path);
 
             List<DisplayManager> managers = new List<DisplayManager>();
             List<Display> displays = new List<Display>();
 
-            for (int i = 0; i < lines.Length; i++)
+            for (int j = 0; j < lines.Length; j++)
             {
-                CommandParser.ParseCommand(lines[i], managers, displays,
-                    shopLogger, managerLogger, i + 1);
+                CommandParser.ParseCommand(lines[j], managers, displays,
+                    shopLogger, managerLogger, j + 1);
             }
         }
     }
