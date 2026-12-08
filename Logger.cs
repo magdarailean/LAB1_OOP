@@ -1,35 +1,29 @@
-using System;
+enum LogLevel
+{
+    TRACE,
+    INFO,
+    WARN,
+    ERROR
+}
 
 class Logger
 {
     private readonly string name;
+    private readonly LogLevel level;
     private readonly Formatter formatter;
-    private readonly ConsoleSink sink;
+    private readonly Sink sink;
 
-    public static LogLevel Level = LogLevel.INFO;
-
-    public Logger(string name)
+    public Logger(string name, LogLevel level, Formatter formatter, Sink sink)
     {
         this.name = name;
-        formatter = new Formatter();
-        sink = new ConsoleSink();
-    }
-
-    public Logger(string name, Formatter formatter, ConsoleSink sink)
-    {
-        this.name = name;
+        this.level = level;
         this.formatter = formatter;
         this.sink = sink;
     }
 
-    public static void SetLevel(LogLevel newLevel)
-    {
-        Level = newLevel;
-    }
-
     public void Log(LogLevel msgLevel, string message)
     {
-        if (msgLevel < Level)
+        if (msgLevel < level)
             return;
 
         string line = formatter.FormatLine(name, msgLevel, message);
